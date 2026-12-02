@@ -1,0 +1,47 @@
+name: Calidad del repositorio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: Pruebas y estilo (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Obtener el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Preparar Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-3d.txt
+            requirements-web.txt
+
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements-dev.txt -r requirements-3d.txt -r requirements-web.txt
+
+      - name: Revisar errores estáticos
+        run: python -m ruff check rover tests
+
+      - name: Revisar formato
+        run: python -m ruff format --check rover tests
+
+      - name: Ejecutar pruebas
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,57 @@
+# Parámetros de mapas y navegación del Trail 4. Unidades SI.
+# Las cotas son de diseño preliminar, no de un robot construido.
+
+[robot]
+radio_rueda = 0.058              # m
+via = 0.304                      # m entre los centros de contacto de las ruedas
+radio_cuerpo = 0.26              # m, círculo que envuelve el robot para las colisiones
+velocidad_rueda_maxima = 14.0    # rad/s
+pasos_encoder = 1920             # cuentas por vuelta de rueda
+
+[errores]
+# Desviaciones típicas del robot «verdadero» respecto de las medidas nominales.
+radio = 0.01                     # relativo, una muestra por rueda y episodio
+via = 0.02                       # relativo, una muestra por episodio
+deslizamiento = 0.03             # relativo, una muestra por rueda y paso
+
+[lidar]
+haces = 180
+alcance = 4.0                    # m
+ruido = 0.01                     # m
+periodo = 5                      # pasos de simulación entre barridos
+
+[mundo]
+ancho = 8.0                      # m
+alto = 6.0                       # m
+celda = 0.05                     # m
+obstaculos = 9
+lado_minimo = 0.3                # m
+lado_maximo = 1.2                # m
+
+[control]
+dt = 0.1                         # s
+velocidad = 0.25                 # m/s de avance
+anticipacion = 0.18              # m, distancia de la persecución pura; con 0.30 atajaba las esquinas
+tolerancia_llegada = 0.10        # m, según la pose que usa el controlador
+radio_exito = 0.20               # m, según la pose verdadera
+tiempo_maximo = 90.0             # s por objetivo
+margen = 0.05                    # m añadidos al radio del cuerpo al planificar
+
+[mapa]
+logodds_libre = -0.4
+logodds_ocupado = 0.9
+logodds_limite = 5.0
+tolerancia = 1                   # celdas de holgura al comparar paredes
+
+[semillas]
+desarrollo = 93_000_000
+confirmatorio = 23_000_000
+
+[diseno]
+episodios_desarrollo = 5
+episodios_confirmatorio = 50
+objetivos_por_episodio = 6
+
+[estadistica]
+remuestreos = 10_000
+confianza = 0.95

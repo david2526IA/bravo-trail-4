@@ -1,0 +1,2 @@
+# Versiones usadas en el portátil.
+numpy==2.2.6

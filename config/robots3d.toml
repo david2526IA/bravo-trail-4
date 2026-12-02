@@ -1,0 +1,24 @@
+[trail4]
+nombre = "Bravo Trail 4"
+radio = 0.058
+via = 0.304
+rueda_ancho = 0.036
+distancia_ejes = 0.264
+chasis_largo = 0.334
+chasis_ancho = 0.218
+bajos = 0.079
+tapa = 0.182
+altura_lidar = 0.237
+masa_chasis = 2.45
+masa_rueda = 0.165
+velocidad_rueda = 14.0
+par_rueda = 0.86
+cuentas_encoder = 1920
+brazo = 0.062
+recorrido_angular = 0.30
+rigidez = 2.35
+amortiguacion = 0.085
+altura_camara = 0.168
+avance_camara = 0.185
+inclinacion_camara_grados = 9.0
+campo_vertical_grados = 58.0

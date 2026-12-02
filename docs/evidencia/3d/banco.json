@@ -1,0 +1,218 @@
+[
+  {
+    "robot": "trail4",
+    "pista": "plano",
+    "semilla": 2,
+    "exito": true,
+    "avance_m": 1.8711130634400397,
+    "altura_final_m": -0.010579678470845559,
+    "deriva_max_m": 0.01999487033679026,
+    "max_pitch_grados": 0.04834709884843516,
+    "max_roll_grados": 0.00584259773287456,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.004262719332399634,
+      0.004438928033466821,
+      0.0031372178237954185,
+      0.0032482318346197803
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "plano",
+    "semilla": 11,
+    "exito": true,
+    "avance_m": 1.8711758424564144,
+    "altura_final_m": -0.010588578134903404,
+    "deriva_max_m": 0.00645189536865054,
+    "max_pitch_grados": 0.04838220315092964,
+    "max_roll_grados": 0.006064663465147301,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.004276320465127298,
+      0.004366273106299112,
+      0.0030392430695032335,
+      0.0034377516309105627
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "plano",
+    "semilla": 23,
+    "exito": true,
+    "avance_m": 1.871170199908999,
+    "altura_final_m": -0.010579882168198473,
+    "deriva_max_m": 0.023629746242655236,
+    "max_pitch_grados": 0.04807075980341308,
+    "max_roll_grados": 0.0048254116135173905,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.004231233399214135,
+      0.004516018731042237,
+      0.0030414693087866262,
+      0.003374704330937728
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "rampa",
+    "semilla": 2,
+    "exito": true,
+    "avance_m": 1.7436274591151149,
+    "altura_final_m": 0.13497273829648687,
+    "deriva_max_m": 0.018257932719927705,
+    "max_pitch_grados": 12.150482698823597,
+    "max_roll_grados": 0.14905225596978,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.0236556331466731,
+      0.03812439946993182,
+      0.030284071950143626,
+      0.028720722812761057
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "rampa",
+    "semilla": 11,
+    "exito": true,
+    "avance_m": 1.743748873995087,
+    "altura_final_m": 0.13494603322812698,
+    "deriva_max_m": 0.005702808792311664,
+    "max_pitch_grados": 12.172892126908014,
+    "max_roll_grados": 0.045211413038552486,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.02759808037464942,
+      0.03210245353959543,
+      0.02901391369303974,
+      0.030909944216507473
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "rampa",
+    "semilla": 23,
+    "exito": true,
+    "avance_m": 1.7436461043698532,
+    "altura_final_m": 0.13497794725247436,
+    "deriva_max_m": 0.02151308573015842,
+    "max_pitch_grados": 12.071764858841789,
+    "max_roll_grados": 0.15331032418595122,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.040781967893542714,
+      0.023366830698644897,
+      0.027743570001073276,
+      0.031656091745174836
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "resalto",
+    "semilla": 2,
+    "exito": true,
+    "avance_m": 1.8423390496407208,
+    "altura_final_m": -0.01058343117360199,
+    "deriva_max_m": 0.020487421782363846,
+    "max_pitch_grados": 5.53810671315252,
+    "max_roll_grados": 0.3954977308462259,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.17052117388636184,
+      0.17225168594511248,
+      0.13848582919726882,
+      0.14575483131939337
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "resalto",
+    "semilla": 11,
+    "exito": true,
+    "avance_m": 1.8422314064131853,
+    "altura_final_m": -0.010579043890582679,
+    "deriva_max_m": 0.006472419517418615,
+    "max_pitch_grados": 5.5349687355473645,
+    "max_roll_grados": 0.15092005753565466,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.1732689782945951,
+      0.17946808137292314,
+      0.14159557577153487,
+      0.14228905574721204
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "resalto",
+    "semilla": 23,
+    "exito": true,
+    "avance_m": 1.842741700728852,
+    "altura_final_m": -0.010580647432184726,
+    "deriva_max_m": 0.02188472131227437,
+    "max_pitch_grados": 5.5582086977102545,
+    "max_roll_grados": 0.4506508220906639,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.16305274610945775,
+      0.1478929935416605,
+      0.13741288818997982,
+      0.13320450109896073
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "adherencia",
+    "semilla": 2,
+    "exito": true,
+    "avance_m": 1.870593591870998,
+    "altura_final_m": -0.010578460970247658,
+    "deriva_max_m": 0.019854742365956746,
+    "max_pitch_grados": 0.07715682543362605,
+    "max_roll_grados": 0.003911896314247871,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.0051018540721505246,
+      0.005712200488541597,
+      0.003187566957478266,
+      0.0036893292070049044
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "adherencia",
+    "semilla": 11,
+    "exito": true,
+    "avance_m": 1.870648404159427,
+    "altura_final_m": -0.010591587958207195,
+    "deriva_max_m": 0.006297024426332287,
+    "max_pitch_grados": 0.08449533803767365,
+    "max_roll_grados": 0.005778736679777076,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.00543612814719896,
+      0.005268928341080226,
+      0.0034455326881137893,
+      0.003721992408380309
+    ]
+  },
+  {
+    "robot": "trail4",
+    "pista": "adherencia",
+    "semilla": 23,
+    "exito": true,
+    "avance_m": 1.8708076149391957,
+    "altura_final_m": -0.010556222238479544,
+    "deriva_max_m": 0.023702796568494167,
+    "max_pitch_grados": 0.08882143777758832,
+    "max_roll_grados": 0.003328024135154429,
+    "ventanas_contacto_casco": 0,
+    "excursion_suspension_rad": [
+      0.005015445742285629,
+      0.005100878134435244,
+      0.0043307317454778504,
+      0.003144469540642264
+    ]
+  }
+]

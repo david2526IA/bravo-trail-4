@@ -1,0 +1,99 @@
+[
+  {
+    "escenario": "pasillos",
+    "semilla": 11,
+    "robot": "trail4",
+    "motor": "mujoco",
+    "resultados": [
+      {
+        "objetivo": [
+          1.3,
+          1.1,
+          4.71
+        ],
+        "estado_nav2": 4,
+        "exito": true,
+        "error_final_m": 0.1124472263844643,
+        "error_yaw_rad": 0.1724567671529318,
+        "contactos": 0,
+        "tiempo_sim_s": 77.85
+      },
+      {
+        "objetivo": [
+          7.05,
+          1.7,
+          4.71
+        ],
+        "estado_nav2": 4,
+        "exito": true,
+        "error_final_m": 0.08673166383893147,
+        "error_yaw_rad": 0.1806225925169631,
+        "contactos": 0,
+        "tiempo_sim_s": 83.3
+      }
+    ],
+    "contactos": 0,
+    "error": null,
+    "metricas_mapa": {
+      "precision": 0.9848484848484849,
+      "exhaustividad": 0.9842829076620825,
+      "f1": 0.9845656150322747,
+      "cobertura": 0.9601368793900462
+    }
+  },
+  {
+    "escenario": "taller",
+    "semilla": 2,
+    "robot": "trail4",
+    "motor": "mujoco",
+    "resultados": [
+      {
+        "objetivo": [
+          6.9,
+          5.1,
+          1.57
+        ],
+        "estado_nav2": 4,
+        "exito": true,
+        "error_final_m": 0.1253673297783975,
+        "error_yaw_rad": 0.14283497043657212,
+        "contactos": 0,
+        "tiempo_sim_s": 52.35
+      },
+      {
+        "objetivo": [
+          1.75,
+          4.8,
+          3.14
+        ],
+        "estado_nav2": 4,
+        "exito": true,
+        "error_final_m": 0.09590844534038952,
+        "error_yaw_rad": 0.16969324227832416,
+        "contactos": 0,
+        "tiempo_sim_s": 39.05
+      },
+      {
+        "objetivo": [
+          1.05,
+          1.05,
+          0.0
+        ],
+        "estado_nav2": 4,
+        "exito": true,
+        "error_final_m": 0.11826662115810321,
+        "error_yaw_rad": 0.15508464500623953,
+        "contactos": 0,
+        "tiempo_sim_s": 43.1
+      }
+    ],
+    "contactos": 0,
+    "error": null,
+    "metricas_mapa": {
+      "precision": 0.9832635983263598,
+      "exhaustividad": 0.9783599088838268,
+      "f1": 0.9808056244549123,
+      "cobertura": 0.9614781244552902
+    }
+  }
+]

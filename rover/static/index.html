@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#122121">
+  <title>Bravo Trail 4</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <script defer src="/static/panel.js"></script>
+</head>
+<body>
+  <main>
+    <header class="cabecera">
+      <div>
+        <p class="identidad">BRAVO <span>TRAIL 4</span></p>
+        <h1>Control de misión</h1>
+      </div>
+      <p class="entorno">ROS 2 Jazzy <span>·</span> Simulación 2D y 3D</p>
+    </header>
+    <section class="controles" aria-label="Controles de misión">
+      <form id="mision">
+        <label for="robot">Rover
+          <select id="robot" name="robot">
+            <option value="trail4:mujoco">Trail 4 · 3D</option>
+          </select>
+        </label>
+        <label for="escenario">Escenario
+          <select id="escenario" name="escenario"><option value="taller">Taller</option><option value="pasillos">Pasillos</option></select>
+        </label>
+        <label for="semilla">Semilla
+          <input id="semilla" name="semilla" type="number" min="0" max="2147483647" value="2" required>
+        </label>
+        <button id="iniciar" class="principal" type="submit">Iniciar misión</button>
+        <button id="detener" type="button" disabled>Detener</button>
+      </form>
+      <label for="historial">Historial
+        <select id="historial"><option value="">Última misión</option></select>
+      </label>
+    </section>
+    <div id="aviso" class="aviso" role="status" hidden></div>
+    <section class="operacion">
+      <div class="superior-mapa">
+        <div>
+          <p class="detalle-mapa" id="escena-actual">Mapa de ocupación</p>
+          <h2 id="fase">A la espera de una misión</h2>
+        </div>
+        <p class="indicador" id="estado" aria-live="polite">Espera</p>
+      </div>
+      <div class="zona-mapa">
+        <canvas id="mapa" width="800" height="600" role="img" aria-label="Mapa de ocupación y trayectoria del rover"></canvas>
+        <p id="sin-mapa">El mapa aparecerá al recibir los primeros barridos.</p>
+      </div>
+      <div class="inferior-mapa">
+        <fieldset class="capas">
+          <legend class="sr">Trayectorias visibles</legend>
+          <label><input id="c-slam" type="checkbox" checked><i class="slam"></i> SLAM</label>
+          <label><input id="c-real" type="checkbox" checked><i class="real"></i> Simulador</label>
+          <label><input id="c-odom" type="checkbox"><i class="odom"></i> Odometría</label>
+        </fieldset>
+        <div class="reproduccion">
+          <button id="reproducir" type="button" disabled>Reproducir</button>
+          <input id="tiempo" type="range" min="0" max="0" value="0" aria-label="Tiempo de la misión" disabled>
+          <output id="marca-tiempo" for="tiempo">0,0 s</output>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Métricas de la misión" class="metricas">
+      <div><p>Objetivos alcanzados</p><strong id="alcanzados">—</strong></div>
+      <div><p>Contactos</p><strong id="contactos">—</strong></div>
+      <div><p>Error medio de llegada</p><strong id="error-medio">—</strong></div>
+      <div><p>F1 de paredes</p><strong id="f1">—</strong></div>
+    </section>
+    <section id="resultados" class="resultados" hidden>
+      <h2>Resultados por objetivo</h2>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Objetivo</th><th>Resultado</th><th>Error</th><th>Tiempo simulado</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table></div>
+    </section>
+    <section id="banco" class="resultados" hidden>
+      <h2>Banco de tracción en 3D</h2>
+      <p class="detalle-banco">Ensayos completados por superficie con el mismo mando de avance.</p>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Superficie</th><th>Bravo Trail 4</th></tr></thead>
+        <tbody id="filas-banco"></tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

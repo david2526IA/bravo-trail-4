@@ -47,3 +47,8 @@ jobs:
         env:
           MUJOCO_GL: disable
         run: python -m unittest discover -s tests -v
+
+      - name: Reproducir campaña de simulación
+        env:
+          MUJOCO_GL: disable
+        run: python -m rover.ensayo_resalto --salida salidas/resalto-ci

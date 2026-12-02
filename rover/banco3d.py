@@ -20,11 +20,11 @@ MAX_ERROR_LATERAL = 0.14
 SEMILLAS = (2, 11, 23)
 
 
-def ensayo(robot: str, pista: str, semilla: int) -> dict:
+def ensayo(robot: str, pista: str, semilla: int, *, altura_resalto: float = 0.022) -> dict:
     """Ejecuta el mismo mando de avance, con corrección de rumbo por giroscopio."""
     rng = np.random.default_rng(semilla)
     inicial = (*[p + rng.uniform(-0.004, 0.004) for p in ORIGEN], rng.uniform(-0.017, 0.017))
-    planta = Planta(robot, pista, semilla, inicial)
+    planta = Planta(robot, pista, semilla, inicial, altura_resalto=altura_resalto)
     rumbo_relativo = 0.0
     traza = []
     for paso in range(round(DURACION / DT)):

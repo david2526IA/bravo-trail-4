@@ -32,3 +32,19 @@ class PruebasFisicas(unittest.TestCase):
         self.assertTrue(prueba["exito"])
         self.assertEqual(prueba["ventanas_contacto_casco"], 0)
         self.assertGreater(min(prueba["excursion_suspension_rad"]), 0.08)
+
+    def test_geometria_resalto_variable(self) -> None:
+        """La superficie queda enrasada y el borde corresponde a la altura solicitada."""
+        import mujoco
+
+        from rover.fisica import construir
+        from rover.perfil import ROBOT
+
+        plano = mujoco.MjModel.from_xml_string(construir(ROBOT, "resalto", altura_resalto=0))
+        self.assertEqual(mujoco.mj_name2id(plano, mujoco.mjtObj.mjOBJ_GEOM, "resalto"), -1)
+        modelo = mujoco.MjModel.from_xml_string(construir(ROBOT, "resalto", altura_resalto=0.030))
+        borde = modelo.geom("resalto")
+        self.assertAlmostEqual(borde.pos[2] - borde.size[2], 0)
+        self.assertAlmostEqual(borde.pos[2] + borde.size[2], 0.030)
+        with self.assertRaises(ValueError):
+            construir(ROBOT, "resalto", altura_resalto=-0.001)

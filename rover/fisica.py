@@ -42,7 +42,7 @@ def caja(padre: ET.Element, nombre: str, centro: tuple, mitad: tuple, color: tup
     return nodo(padre, "geom", name=nombre, type="box", pos=centro, size=mitad, rgba=color, **atributos)
 
 
-def mundo_xml(mundo: ET.Element, terreno: str) -> None:
+def mundo_xml(mundo: ET.Element, terreno: str, altura_resalto: float) -> None:
     """Genera una pista calibrada o replica las cajas de un escenario ROS."""
     interior = terreno not in PISTAS
     fondo = (0.32, 0.37, 0.38, 1)
@@ -99,8 +99,9 @@ def mundo_xml(mundo: ET.Element, terreno: str) -> None:
             euler=(0, -pendiente, 0),
         )
         caja(mundo, "meseta", (cima + 0.40, 1, alto / 2), (0.40, 0.59, alto / 2), (0.48, 0.45, 0.33, 1))
-    elif terreno == "resalto":
-        caja(mundo, "resalto", (1.55, 1, 0.011), (0.065, 0.57, 0.011), (0.81, 0.55, 0.13, 1))
+    elif terreno == "resalto" and altura_resalto:
+        mitad = altura_resalto / 2
+        caja(mundo, "resalto", (1.55, 1, mitad), (0.065, 0.57, mitad), (0.81, 0.55, 0.13, 1))
 
 
 def base_xml(mundo: ET.Element, nombre: str, cotas: dict, xy: tuple) -> ET.Element:
@@ -240,8 +241,10 @@ def tren_xml(
             )
 
 
-def construir(nombre: str, terreno: str, xy: tuple = INICIO) -> str:
+def construir(nombre: str, terreno: str, xy: tuple = INICIO, *, altura_resalto: float = 0.022) -> str:
     """Devuelve el MJCF autocontenido para el rover y escenario elegidos."""
+    if not math.isfinite(altura_resalto) or not 0 <= altura_resalto <= 0.100:
+        raise ValueError("La altura del resalto debe estar entre 0 y 100 mm")
     cotas = PERFILES[nombre]
     raiz = ET.Element("mujoco", model=f"{nombre}_{terreno}")
     nodo(raiz, "compiler", angle="radian", autolimits="true")
@@ -250,7 +253,7 @@ def construir(nombre: str, terreno: str, xy: tuple = INICIO) -> str:
     nodo(visual, "global", offwidth=960, offheight=640)
     nodo(visual, "map", znear=0.002, zfar=9.0)
     mundo = nodo(raiz, "worldbody")
-    mundo_xml(mundo, terreno)
+    mundo_xml(mundo, terreno, altura_resalto)
     tren_xml(base_xml(mundo, nombre, cotas, xy), nodo(raiz, "actuator"), nombre, cotas)
     sensores = nodo(raiz, "sensor")
     nodo(sensores, "gyro", name="giroscopio", site="imu")
@@ -261,11 +264,13 @@ def construir(nombre: str, terreno: str, xy: tuple = INICIO) -> str:
 class Planta:
     """Expone mandos de twist, contacto, encoder, IMU, LiDAR y cámara ideal."""
 
-    def __init__(self, robot: str, escenario: str, semilla: int = 2, inicio: tuple = INICIO) -> None:
+    def __init__(
+        self, robot: str, escenario: str, semilla: int = 2, inicio: tuple = INICIO, *, altura_resalto: float = 0.022
+    ) -> None:
         """Compila y deja asentar el rover con las ruedas frenadas."""
         self.robot = robot
         self.cotas = PERFILES[robot]
-        self.xml = construir(robot, escenario, inicio)
+        self.xml = construir(robot, escenario, inicio, altura_resalto=altura_resalto)
         self.m = mujoco.MjModel.from_xml_string(self.xml)
         self.d = mujoco.MjData(self.m)
         self.rng = np.random.default_rng(semilla)

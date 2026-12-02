@@ -1,58 +1,45 @@
 # Bravo Trail 4
 
-Rover 4×4 para ensayos de movilidad. Cuatro brazos de suspensión independientes mantienen las ruedas en contacto con el suelo. La simulación incluye encoders, una IMU, LiDAR y cámara de profundidad. ROS 2 Jazzy conecta los sensores, SLAM Toolbox y Nav2.
+Rover 4×4 con suspensión independiente para estudiar el paso sobre obstáculos. ROS 2 Jazzy publica LiDAR, IMU, encoders y RGB-D en simulación.
 
-![Trail 4 renderizado a partir del CAD](media/Portada.png)
+![Trail 4 cruza el resalto de 22 mm con la suspensión animada desde MuJoCo](media/Demo.gif)
 
-[Descargar la entrega digital](https://github.com/david2526IA/bravo-trail-4/releases/latest)
+[Ver el vídeo y descargar CAD y Blender](https://github.com/david2526IA/bravo-trail-4/releases/latest) · [Ver las misiones ROS 2 en 3D](docs/evidencia/3d/nav2.json)
 
-## Resultados digitales
+## Resultado
 
-| Ensayo | Resultado |
-| --- | --- |
-| Tracción en cuatro superficies | 12/12 pasadas en tres semillas por escenario |
-| Resalto rígido de 22 mm | 3/3; sin contacto del casco |
-| Navegación ROS 2 en MuJoCo | Tres objetivos de taller y dos de pasillos; cero contactos |
-| Recorrido de suspensión en CAD | 13 posiciones por brazo y 3,9 mm de holgura mínima en las posiciones verificadas |
+El Trail 4 completó tres objetivos de taller y dos de pasillos sin contactos. En el barrido de altura completó las tres repeticiones hasta **30 mm**. A **40 mm** completó una de tres y a 50 mm ninguna.
 
-El vehículo pasa el ensayo de tracción cuando cruza la marca de 2,40 m, con deriva lateral de hasta 0,14 m, balanceo inferior a 25° y sin contacto del casco. El mando sube hasta 0,22 m/s. En navegación, el radio de 0,26 m conserva margen alrededor del chasis. El giro usa encoder e IMU, y el controlador reconoce avance lineal o angular. La cámara RGB-D se usa para inspección, mientras la navegación depende de LiDAR, mapa y odometría.
+<details>
+<summary>Resultados completos de las 24 pasadas</summary>
 
-[Telemetría del banco](docs/evidencia/3d/banco.json) · [Misiones ROS 2](docs/evidencia/3d/nav2.json) · [Diseño mecánico y Blender](diseno/README.md)
+| Altura del borde | Cruces válidos |
+| --- | ---: |
+| 0 mm | 3/3 |
+| 5 mm | 3/3 |
+| 10 mm | 3/3 |
+| 15 mm | 3/3 |
+| 22 mm | 3/3 |
+| 30 mm | 3/3 |
+| 40 mm | 1/3 |
+| 50 mm | 0/3 |
 
-## Reproducir el banco y la navegación
+</details>
 
-Python 3.12 con MuJoCo 3.5.0. Para la navegación, Ubuntu 24.04 con ROS 2 Jazzy y los paquetes Nav2 y SLAM Toolbox disponibles en el entorno. En el lugar de trabajo de ROS se usan los paquetes de su instalación para `rclpy`, mensajes y TF.
+El ensayo usa un borde rígido y cuadrado, un mando de avance de hasta 0,22 m/s y tres semillas nuevas distintas de las del banco anterior. Para contar como cruce debe superar la marca de 2,40 m, mantener la deriva lateral en 0,14 m o menos y evitar contacto del chasis y balanceo excesivo. El resultado depende del perfil del borde, la adherencia y las inercias del modelo. Queda pendiente medir esos parámetros en el prototipo.
 
-```bash
-python3.12 -m venv --system-site-packages .venv
-.venv/bin/python -m pip install -r requirements-dev.txt -r requirements-3d.txt -r requirements-web.txt
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m rover.banco3d --salida salidas/banco3d
-source /opt/ros/jazzy/setup.bash
-ROS_DOMAIN_ID=72 .venv/bin/python -m rover.evaluar_ros --escenario taller --semilla 2 --rgbd --salida salidas/taller-2
-ROS_DOMAIN_ID=72 .venv/bin/python -m rover.evaluar_ros --escenario pasillos --semilla 11 --salida salidas/pasillos-11
-.venv/bin/python -m rover.web
-```
+## Reproducir
 
-El panel local se abre en [127.0.0.1:8766](http://127.0.0.1:8766/). Permite iniciar, detener y reproducir misiones del Trail 4. Los resultados incluyen mapa SLAM, poses por instante, objetivo, error final, contactos y el YAML empleado. Usa una carpeta nueva por ejecución.
-
-## Entrega editable
-
-El paquete incluye FreeCAD, STEP, STL, plano acotado, Blender con suspensión animada, vídeo del resalto, capturas RGB-D y las trazas de referencia. Los cinco apartados del CAD separan bastidor, suspensión, electrónica, carrocería y sensores. Las poses de Blender se obtienen del ensayo registrado en MuJoCo.
-
-Pendiente del prototipo físico: contrastar el muelle y la amortiguación bajo carga, cerrar batería y controladores, montar, calibrar y validar sobre terreno real.
-
-[Licencia del código MIT](LICENSE)
-
-## Verificar los archivos
-
-Desde el código fuente del ZIP, usa la carpeta `fuentes/` y sustituye `salidas/entrega` por `..` en estos comandos. La comprobación de CAD requiere Python con los módulos de FreeCAD. La de vídeo requiere FFmpeg y ffprobe.
+Desde el repositorio, con Python 3.12. El barrido funciona por CPU y sin ROS 2.
 
 ```bash
-.venv/bin/python -m pip install -r requirements-media.txt
-python diseno/verificar_entrega.py salidas/entrega --parte cad
-blender -b --python-exit-code 1 -P diseno/verificar_entrega.py -- salidas/entrega --parte blender
-.venv/bin/python diseno/verificar_entrega.py salidas/entrega --parte medios
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r requirements-3d.txt
+MUJOCO_GL=disable .venv/bin/python -m rover.ensayo_resalto --salida salidas/resalto
 ```
 
-El ZIP incluye el informe de las pruebas digitales y un archivo `SHA256SUMS` para comprobar los ficheros extraídos.
+El comando guarda resultados por intento e incluye avance, deriva, balanceo y contactos. [JSON con los 24 intentos](docs/evidencia/3d/resalto.json) · [Tabla CSV](docs/evidencia/3d/resalto.csv)
+
+El [manual](docs/manual.md) explica la navegación con ROS 2 Jazzy y cómo reproducir las entregas. La [guía de diseño](diseno/README.md) documenta las piezas editables y cómo regenerar el CAD y Blender.
+
+[MIT para el código](LICENSE)

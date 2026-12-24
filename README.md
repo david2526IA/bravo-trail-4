@@ -43,3 +43,5 @@ El comando guarda resultados por intento e incluye avance, deriva, balanceo y co
 El [manual](docs/manual.md) explica la navegación con ROS 2 Jazzy y cómo reproducir las entregas. La [guía de diseño](diseno/README.md) documenta las piezas editables y cómo regenerar el CAD y Blender.
 
 [MIT para el código](LICENSE)
+
+**Autor** [David (@david2526IA)](https://github.com/david2526IA)
